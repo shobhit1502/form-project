@@ -11,6 +11,8 @@
     <header>
       <h1>Create your account</h1>
       <p class="subtitle">Tell us a bit about yourself. Fields marked <span class="req">*</span> are required.</p>
+      <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+      <p class="progress-text"><span id="progressText">0%</span> complete</p>
     </header>
 
     <form id="regForm" novalidate>
@@ -65,13 +67,13 @@
         <div class="row">
           <div class="field">
             <label for="password">Password <span class="req">*</span></label>
-            <input type="password" id="password" name="password" placeholder="At least 8 characters">
+            <div class="pw-wrap"><input type="password" id="password" name="password" placeholder="At least 8 characters"><button type="button" class="toggle-pw" data-target="password" aria-label="Show password">Show</button></div>
             <div class="strength" id="strength"><span></span></div>
             <small class="error"></small>
           </div>
           <div class="field">
             <label for="confirmPassword">Confirm password <span class="req">*</span></label>
-            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repeat password">
+            <div class="pw-wrap"><input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repeat password"><button type="button" class="toggle-pw" data-target="confirmPassword" aria-label="Show password">Show</button></div>
             <small class="error"></small>
           </div>
         </div>

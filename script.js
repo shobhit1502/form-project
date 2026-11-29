@@ -128,3 +128,28 @@ form.addEventListener("reset", () => {
   strengthBar.style.width = "0";
   count.textContent = "0";
 });
+
+// Show / hide password
+document.querySelectorAll(".toggle-pw").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const input = document.getElementById(btn.dataset.target);
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    btn.textContent = show ? "Hide" : "Show";
+    btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+  });
+});
+
+// Completion progress (required fields + terms)
+const requiredNames = ["firstName", "lastName", "email", "phone", "dob", "password", "confirmPassword", "country"];
+const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
+function updateProgress() {
+  const done = requiredNames.filter((n) => form[n].value.trim()).length + (form.terms.checked ? 1 : 0);
+  const pct = Math.round((done / (requiredNames.length + 1)) * 100);
+  progressBar.style.width = pct + "%";
+  progressText.textContent = pct + "%";
+}
+form.addEventListener("input", updateProgress);
+form.addEventListener("change", updateProgress);
+form.addEventListener("reset", () => setTimeout(updateProgress));

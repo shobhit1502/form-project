@@ -11,6 +11,7 @@
 
 body {
   margin: 0;
+  animation: fade 0.5s ease;
   min-height: 100vh;
   display: flex;
   justify-content: center;
@@ -168,3 +169,61 @@ button.secondary:hover { background: #d1d5db; }
   .card { padding: 24px 18px; }
   fieldset { padding: 16px 14px 2px; }
 }
+
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.card { position: relative; overflow: hidden; }
+.card::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 6px;
+  background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899);
+}
+
+h1 {
+  background: linear-gradient(90deg, #4f46e5, #a855f7);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.progress { height: 8px; background: #eceef3; border-radius: 99px; overflow: hidden; }
+#progressBar { height: 100%; width: 0; background: linear-gradient(90deg, #6366f1, #ec4899); transition: width 0.3s; }
+.progress-text { margin: 6px 0 24px; font-size: 0.78rem; color: var(--muted); text-align: right; }
+
+fieldset { transition: box-shadow 0.2s, border-color 0.2s; }
+fieldset:focus-within { border-color: #c7c9f8; box-shadow: 0 4px 16px rgba(99, 102, 241, 0.12); }
+
+input:not([type=checkbox]):not([type=radio]):hover, select:hover, textarea:hover { border-color: #b4b8c5; }
+input[type=radio], input[type=checkbox] { accent-color: var(--primary); width: 16px; height: 16px; }
+
+.pw-wrap { position: relative; }
+.pw-wrap input { padding-right: 62px; }
+button.toggle-pw {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  flex: none; width: auto; padding: 5px 10px; font-size: 0.75rem;
+  background: transparent; color: var(--primary);
+}
+button.toggle-pw:hover { background: #eef0ff; }
+button.toggle-pw:active { transform: translateY(-50%); }
+
+.field:has(.invalid) > label { color: var(--danger); }
+.error:not(:empty) { animation: shake 0.25s; }
+@keyframes shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+
+button[type=submit] { box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35); }
+button[type=submit]:hover { transform: translateY(-1px); }
+
+.result { animation: fade 0.4s ease; }
+
+@media (prefers-color-scheme: dark) {
+  :root { --border: #3b3f52; --muted: #9aa0b4; --bg-soft: #20232f; }
+  body { color: #e5e7eb; }
+  .card { background: #181a23; }
+  fieldset { border-color: #2c3040; }
+  input[type="text"], input[type="email"], input[type="password"], input[type="number"],
+  input[type="tel"], input[type="url"], input[type="date"], select, textarea { background: #12141b; color: #e5e7eb; }
+  .chip span { background: #12141b; color: #d1d5db; }
+  .progress, .strength { background: #2c3040; }
+  button.secondary { background: #2c3040; color: #e5e7eb; }
+  button.secondary:hover { background: #3b3f52; }
+  .result { background: #10281b; border-color: #166534; }
+  .result h3 { color: #86efac; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
